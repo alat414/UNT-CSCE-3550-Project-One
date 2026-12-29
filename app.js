@@ -15,12 +15,11 @@ const keyStorage = require('./keyStorage');
 
 app.use(express.json())
 /* *************************************************
-* This function accepts two square objects, compares
-* them by calling compareSquares() and prints the answer.
-* Since is it a printing function, that is its only job.
+* Creating a pair of posts, consisting of
+* a username and a title.
 
-* @param sq1 : a square object
-* @param sq2 : a square object
+* @param sq1 : na
+* @param sq2 : na
 * @return : na
 * @exception : na
 * @note : na
