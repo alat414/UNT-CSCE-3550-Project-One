@@ -1,8 +1,8 @@
 /* *************************************************
 *  Name: Gustavo Alatriste
-*  Assignment: Demonstration Code
-*  Purpose: A demonstration of a properly
-*           constructed and commented functions.cpp
+*  Assignment: Project One
+*  Purpose: Basic RESTful JWKS server implementation
+*           providing public keys for JWTs verification
 ************************************************* */
 
 require('dotenv').config()
