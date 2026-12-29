@@ -54,10 +54,10 @@ app.get('/posts', authenticateToken, (req, res) =>
 });
 
 /* *************************************************
-* This function accepts two square objects, compares
-* them by calling compareSquares() and prints the answer.
-* Since is it a printing function, that is its only job.
-
+* The function passes the given username into a 
+* variable; also creates the access token with a timed 
+* expiration frame consisting of undefined string. 
+* 
 * @param sq1 : a square object
 * @param sq2 : a square object
 * @return : na
