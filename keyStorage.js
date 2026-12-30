@@ -8,30 +8,24 @@
 const crypto = require('crypto');
 
 /* *************************************************
-* This function accepts two square objects,
-* compares there area and will return 0, 1 ,2.
-* 0: they are equal
-* 1: the first square is bigger
-* 2: the second square is bigger
+* Class definition for key storage including
+* constructor and functions. 
 *
-* @param sq1 : a Square object
-* @param sq2 : a Square object
-* @return 0,1,2 : which square is bigger
+* @param sq1 : none
+* @param sq2 : none
+* @return : none
 * @exception : none
 * @note : na
 * ************************************************* */
 class keyStorage
 {
     /* *************************************************
-    * This function accepts two square objects,
-    * compares there area and will return 0, 1 ,2.
-    * 0: they are equal
-    * 1: the first square is bigger
-    * 2: the second square is bigger
+    * Constructor using a map as its
+    * data structure.
     *
-    * @param sq1 : a Square object
-    * @param sq2 : a Square object
-    * @return 0,1,2 : which square is bigger
+    * @param sq1 : none
+    * @param sq2 : none
+    * @return : none
     * @exception : none
     * @note : na
     * ************************************************* */
