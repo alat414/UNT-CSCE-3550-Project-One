@@ -1,18 +1,19 @@
 /* *************************************************
 *  Name: Gustavo Alatriste
-*  Assignment: Demonstration Code
-*  Purpose: A demonstration of a properly
-*           constructed and commented functions.cpp
+*  Assignment: JWKS Server - Project One
+*  Purpose: keyStorage file consisting of 
+*           storage functions for all key 
+*           commands. 
 ************************************************* */
 const crypto = require('crypto');
 
 /* *************************************************
 * This function accepts two square objects,
-*         compares there area and will return 0, 1 ,2.
+* compares there area and will return 0, 1 ,2.
 * 0: they are equal
 * 1: the first square is bigger
 * 2: the second square is bigger
-
+*
 * @param sq1 : a Square object
 * @param sq2 : a Square object
 * @return 0,1,2 : which square is bigger
@@ -21,12 +22,38 @@ const crypto = require('crypto');
 * ************************************************* */
 class keyStorage
 {
+    /* *************************************************
+    * This function accepts two square objects,
+    * compares there area and will return 0, 1 ,2.
+    * 0: they are equal
+    * 1: the first square is bigger
+    * 2: the second square is bigger
+    *
+    * @param sq1 : a Square object
+    * @param sq2 : a Square object
+    * @return 0,1,2 : which square is bigger
+    * @exception : none
+    * @note : na
+    * ************************************************* */
     constructor()
     {
         this.keys = new Map();
         this.activeKeyID = null;
     }
 
+    /* *************************************************
+    * This function accepts two square objects,
+    * compares there area and will return 0, 1 ,2.
+    * 0: they are equal
+    * 1: the first square is bigger
+    * 2: the second square is bigger
+    *
+    * @param sq1 : a Square object
+    * @param sq2 : a Square object
+    * @return 0,1,2 : which square is bigger
+    * @exception : none
+    * @note : na
+    * ************************************************* */
     generateNewKey(expiresInDays = 1)
     {
         const keyID = `key-${new Date().toISOString().split('T')[0]}-${crypto.randomBytes(4).toString('hex')}`;
@@ -55,6 +82,19 @@ class keyStorage
         return keyID;
     }
 
+    /* *************************************************
+    * This function accepts two square objects,
+    * compares there area and will return 0, 1 ,2.
+    * 0: they are equal
+    * 1: the first square is bigger
+    * 2: the second square is bigger
+    *
+    * @param sq1 : a Square object
+    * @param sq2 : a Square object
+    * @return 0,1,2 : which square is bigger
+    * @exception : none
+    * @note : na
+    * ************************************************* */
     getKey(keyID)
     {
         const key = this.keys.get(keyID);
@@ -72,16 +112,55 @@ class keyStorage
         return key.secret;
     }
 
+    /* *************************************************
+    * This function accepts two square objects,
+    * compares there area and will return 0, 1 ,2.
+    * 0: they are equal
+    * 1: the first square is bigger
+    * 2: the second square is bigger
+    *
+    * @param sq1 : a Square object
+    * @param sq2 : a Square object
+    * @return 0,1,2 : which square is bigger
+    * @exception : none
+    * @note : na
+    * ************************************************* */
     getCurrentKey()
     {
         return this.activeKeyID ? this.getKey(this.activeKeyID) : null;
     }
 
+    /* *************************************************
+    * This function accepts two square objects,
+    * compares there area and will return 0, 1 ,2.
+    * 0: they are equal
+    * 1: the first square is bigger
+    * 2: the second square is bigger
+    *
+    * @param sq1 : a Square object
+    * @param sq2 : a Square object
+    * @return 0,1,2 : which square is bigger
+    * @exception : none
+    * @note : na
+    * ************************************************* */
     getCurrentKeyID()
     {
         return this.activeKeyID;
     }
 
+    /* *************************************************
+    * This function accepts two square objects,
+    * compares there area and will return 0, 1 ,2.
+    * 0: they are equal
+    * 1: the first square is bigger
+    * 2: the second square is bigger
+    *
+    * @param sq1 : a Square object
+    * @param sq2 : a Square object
+    * @return 0,1,2 : which square is bigger
+    * @exception : none
+    * @note : na
+    * ************************************************* */
     deactivateKey(keyID)
     {
         const key = this.keys.get(keyID);
@@ -97,6 +176,19 @@ class keyStorage
         }
     }
 
+    /* *************************************************
+    * This function accepts two square objects,
+    * compares there area and will return 0, 1 ,2.
+    * 0: they are equal
+    * 1: the first square is bigger
+    * 2: the second square is bigger
+    *
+    * @param sq1 : a Square object
+    * @param sq2 : a Square object
+    * @return 0,1,2 : which square is bigger
+    * @exception : none
+    * @note : na
+    * ************************************************* */
     promoteNextKey()
     {
         for (const [id, key] of this.keys)
@@ -112,6 +204,19 @@ class keyStorage
         this.activeKeyID = null;
     }
 
+    /* *************************************************
+    * This function accepts two square objects,
+    * compares there area and will return 0, 1 ,2.
+    * 0: they are equal
+    * 1: the first square is bigger
+    * 2: the second square is bigger
+    *
+    * @param sq1 : a Square object
+    * @param sq2 : a Square object
+    * @return 0,1,2 : which square is bigger
+    * @exception : none
+    * @note : na
+    * ************************************************* */
     removeExpiredKeys()
     {
         console.log(` Removing expired keys...`);
@@ -131,6 +236,19 @@ class keyStorage
         return expiredCount;
     }
 
+    /* *************************************************
+    * This function accepts two square objects,
+    * compares there area and will return 0, 1 ,2.
+    * 0: they are equal
+    * 1: the first square is bigger
+    * 2: the second square is bigger
+    *
+    * @param sq1 : a Square object
+    * @param sq2 : a Square object
+    * @return 0,1,2 : which square is bigger
+    * @exception : none
+    * @note : na
+    * ************************************************* */
     getActiveKeys()
     {
         const activeKeys = [];
