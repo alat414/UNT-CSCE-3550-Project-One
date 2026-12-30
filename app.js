@@ -14,10 +14,11 @@ const jwt = require('jsonwebtoken')
 const keyStorage = require('./keyStorage');
 
 app.use(express.json())
+
 /* *************************************************
 * Creating a pair of posts, consisting of
 * a username and a title.
-
+*
 * @param sq1 : na
 * @param sq2 : na
 * @return : na
@@ -36,13 +37,13 @@ const posts =
     }
 
 ]
-/* *************************************************
-* This function accepts two square objects, compares
-* them by calling compareSquares() and prints the answer.
-* Since is it a printing function, that is its only job.
 
-* @param sq1 : a square object
-* @param sq2 : a square object
+/* *************************************************
+* This function returns the username returned 
+* after undergoing authentication. 
+*
+* @param sq1 : Rest call for 'post'
+* @param sq2 : request/response calls
 * @return : na
 * @exception : na
 * @note : na
@@ -58,8 +59,8 @@ app.get('/posts', authenticateToken, (req, res) =>
 * variable; also creates the access token with a timed 
 * expiration frame consisting of undefined string. 
 * 
-* @param sq1 : a square object
-* @param sq2 : a square object
+* @param sq1 : Rest call for 'login'
+* @param sq2 : request/response calls
 * @return : na
 * @exception : na
 * @note : na
@@ -75,12 +76,13 @@ app.post('/login', (req, res) =>
 });
 
 /* *************************************************
-* This function accepts two square objects, compares
-* them by calling compareSquares() and prints the answer.
-* Since is it a printing function, that is its only job.
-
-* @param sq1 : a square object
-* @param sq2 : a square object
+* Process for authenticating the provided token
+* including decoding the provided token, and 
+* creating a key ID (kid) and verifying its
+* status. 
+*
+* @param sq1 : request, respond, next calls
+* @param sq2 : na
 * @return : na
 * @exception : na
 * @note : na
@@ -111,6 +113,7 @@ function authenticateToken(req, res, next)
             message: 'Token was signed with invalid key, retry.'
         });
     }
+
     jwt.verify(token, signingKey, (err, user) => 
     {
         if (err)
@@ -131,12 +134,10 @@ function authenticateToken(req, res, next)
 }
 
 /* *************************************************
-* This function accepts two square objects, compares
-* them by calling compareSquares() and prints the answer.
-* Since is it a printing function, that is its only job.
+* Exportation of functions to other .js files.
 
-* @param sq1 : a square object
-* @param sq2 : a square object
+* @param sq1 : na
+* @param sq2 : na
 * @return : na
 * @exception : na
 * @note : na
@@ -147,4 +148,3 @@ module.exports =
     authenticateToken,
     posts
 }
-
