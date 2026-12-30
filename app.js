@@ -1,6 +1,6 @@
 /* *************************************************
 *  Name: Gustavo Alatriste
-*  Assignment: Project One
+*  Assignment: JWKS Server - Project One
 *  Purpose: Basic RESTful JWKS server implementation
 *           providing public keys for JWTs verification
 ************************************************* */

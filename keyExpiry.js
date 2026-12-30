@@ -1,6 +1,6 @@
 /* *************************************************
 *  Name: Gustavo Alatriste
-*  Assignment: Demonstration Code
+*  Assignment: JWKS Server - Project One
 *  Purpose: A demonstration of a properly
 *           constructed and commented functions.cpp
 ************************************************* */
