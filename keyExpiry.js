@@ -174,15 +174,14 @@ app.post('/login', (req, res) =>
 });
 
 /* *************************************************
-* This function accepts two square objects,
-*         compares there area and will return 0, 1 ,2.
-* 0: they are equal
-* 1: the first square is bigger
-* 2: the second square is bigger
-
-* @param sq1 : a Square object
-* @param sq2 : a Square object
-* @return 0,1,2 : which square is bigger
+* This function returns, to an authorized user, the 
+* information only accessible to those with proper 
+* access tokens.
+* 
+* @param sq1 : post path
+* @param sq2 : authenticateToken function
+* @param sq3 : request/response calls
+* @return : none
 * @exception : none
 * @note : na
 * ************************************************* */
