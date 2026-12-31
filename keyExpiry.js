@@ -111,8 +111,8 @@ app.post('/token', (req, res) =>
 /* *************************************************
 * The following function allows the user to gain  
 * access by providing an authorized user the 
-* key and its kid.
-
+* access token, kid, and refresh token.
+*
 * @param sq1 : login path
 * @param sq2 : request/response calls
 * @return : none
