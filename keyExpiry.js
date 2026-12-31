@@ -4,7 +4,7 @@
 *  Purpose: A demonstration of a properly
 *           constructed and commented functions.cpp
 ************************************************* */
-// Authenticate User
+
 require('dotenv').config()
 
 const express = require('express');
@@ -18,23 +18,18 @@ const { authenticateToken, posts } = require('./app.js')
 const VALID_USERS = ['Nanna', 'nanna', 'Raggi', 'raggi'];
 
 app.use(express.json())
-
 keyStorage.generateNewKey(10);
 
 /* *************************************************
-* This function accepts two square objects,
-*         compares there area and will return 0, 1 ,2.
-* 0: they are equal
-* 1: the first square is bigger
-* 2: the second square is bigger
-
-* @param sq1 : a Square object
-* @param sq2 : a Square object
-* @return 0,1,2 : which square is bigger
+* This call retrieves the active keys information 
+* from keyStorage. 
+* 
+* @param sq1 : JWKS endpoint
+* @param sq2 : request/response calls
+* @return 0,1,2 : none
 * @exception : none
 * @note : na
 * ************************************************* */
-
 app.get('/.well-known/jwks.json', (req, res) => 
 {
     const jwks = 
@@ -108,7 +103,6 @@ app.post('/token', (req, res) =>
                 {
                     kid: currentKeyID,
                     alg: 'HS256'
-
                 }
             }
         );
@@ -400,7 +394,6 @@ app.listen(port, () =>
         - POST /token
         - GET /posts
         - POST /rotate-keys
-    
     `);
 });
 
