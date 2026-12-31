@@ -109,15 +109,13 @@ app.post('/token', (req, res) =>
 })
 
 /* *************************************************
-* This function accepts two square objects,
-*         compares there area and will return 0, 1 ,2.
-* 0: they are equal
-* 1: the first square is bigger
-* 2: the second square is bigger
+* The following function allows the user to gain  
+* access by providing an authorized user the 
+* key and its kid.
 
-* @param sq1 : a Square object
-* @param sq2 : a Square object
-* @return 0,1,2 : which square is bigger
+* @param sq1 : login path
+* @param sq2 : request/response calls
+* @return : none
 * @exception : none
 * @note : na
 * ************************************************* */
