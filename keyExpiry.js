@@ -24,9 +24,9 @@ keyStorage.generateNewKey(10);
 * This call retrieves the active keys information 
 * from keyStorage. 
 * 
-* @param sq1 : JWKS endpoint
+* @param sq1 : JWKS endpoint route
 * @param sq2 : request/response calls
-* @return 0,1,2 : none
+* @return : none
 * @exception : none
 * @note : na
 * ************************************************* */
@@ -57,15 +57,13 @@ app.get('/.well-known/jwks.json', (req, res) =>
 });
 
 /* *************************************************
-* This function accepts two square objects,
-*         compares there area and will return 0, 1 ,2.
-* 0: they are equal
-* 1: the first square is bigger
-* 2: the second square is bigger
-
-* @param sq1 : a Square object
-* @param sq2 : a Square object
-* @return 0,1,2 : which square is bigger
+* This function verifies the refresh token and
+* retrieves the key information and provides 
+* the new generated access token to the user. 
+* 
+* @param sq1 : token path
+* @param sq2 : request/response calls
+* @return : none
 * @exception : none
 * @note : na
 * ************************************************* */
